@@ -6,7 +6,7 @@ A free, open-source PDF toolkit that runs entirely in the browser.
 
 **Pitch:** Popular PDF tools either cost money or upload your files to their servers. This one is free, and your files never leave your device.
 
-## v1: Core page editor (done)
+## Features
 
 - Open PDFs by picker or drag and drop, with sample files to try
 - Rotate, delete, reorder and extract pages; merge files; download the result
@@ -14,40 +14,29 @@ A free, open-source PDF toolkit that runs entirely in the browser.
 - Scanned pages and PDFs without embedded fonts display correctly
 - Files never leave the device, and deleted or unchosen pages are removed from the saved file
 
-**v1 is done when:**
+## Success criteria
+
+All met:
 
 - There is a live deployed link
-- It works in recent Chrome and Edge, and in Safari and Chrome on phones (Firefox and desktop Safari are checked later, in v3)
+- It works in recent Chrome and Edge, and in Safari and Chrome on phones
 - Core PDF operations have unit tests
 - The DevTools Network tab shows no file data being sent anywhere
 - The live site has been tested on real phones, including the 300-page sample and downloads (see `TESTING.md`)
 
-## v2: Scans and images
-
-- Turn photos and images (JPG, PNG) into PDF pages
-- OCR: add searchable, selectable text to scanned pages, with progress and a cancel button
-
-## v3: Hardening
-
-- Keep form boxes, the title and bookmarks when reordering or extracting pages
-- Large files: draw only the thumbnails on screen, and move edits off the main thread
-- End-to-end tests in Chromium, Firefox and WebKit
-- Accessibility pass, including reordering pages with the keyboard
-- README demo GIF, plus the smaller fixes from the v1 code review
-
 ## Sample documents
 
-Use content I create myself or that is public domain.
+Generated in code, so the content is original:
 
-- Multi-page digital PDF (reorder, merge, extract)
-- Scanned printed page (OCR), added in v2
-- PDF with a sideways page (rotate)
-- Large PDF (performance)
+- Multi-page document (reorder, merge, extract)
+- Document with a sideways page (rotate)
+- 300-page document (performance)
 
 ## Out of scope
 
 - User accounts, cloud storage, or any backend
 - Editing the text content of PDFs
+- Converting images to PDF, and OCR (making scanned text searchable)
 - AI features that need a server
 
 ## Decisions log
@@ -63,7 +52,7 @@ _One entry per significant decision: what, why, alternatives, trade-offs._
 - **Samples are generated in code, not committed.** No binary files in the repo, and the content is always original. Alternative: committed sample PDFs.
 - **Extract adds a new file to the list.** The pages can then be edited, merged or downloaded like any file, and the original is untouched. Alternative: downloading straight away. Trade-off: one more file in memory.
 - **Merge uses the ticked files, and extracted files start unticked.** An extracted file repeats pages from its source, so ticking it by default would duplicate them. The button shows the count ("Merge 2 of 4 files").
-- **Files over 200 MB are rejected before reading.** Every file is held in memory, so a huge one could crash the tab. `File.size` is known without reading. 200 MB is a guess, to tune in v3. Trade-off: several large files can still add up.
+- **Files over 200 MB are rejected before reading.** Every file is held in memory, so a huge one could crash the tab. `File.size` is known without reading. 200 MB is a cautious limit. Trade-off: several large files can still add up.
 - **Two media queries for phones.** `max-width: 40rem` handles layout, because that depends on width. `pointer: coarse` handles tap sizes, because that depends on using a finger. Two columns, because thumbnails are for recognising pages, not reading them.
 - **Press and hold to drag on touch.** Otherwise swiping couldn't scroll a grid of thumbnails. Touch waits 200 ms; the mouse doesn't. Trade-off: the hold isn't obvious, so a hint explains it.
 - **Controls are hidden until usable, with a hint saying how to get them.** Greyed-out buttons looked cluttered. `disabled` is only used while an edit or drawing is running, when hiding would make buttons flicker.

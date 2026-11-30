@@ -8,7 +8,7 @@ Popular PDF tools either cost money or upload your files to their servers. This 
 
 **Tested on:** Chrome and Edge on Windows 11, Chrome on a Samsung Galaxy Z Fold5, and Safari on an iPhone 12. See [TESTING.md](TESTING.md).
 
-[PLAN.md](PLAN.md) has the roadmap, and [ARCHITECTURE.md](ARCHITECTURE.md) explains the code.
+[PLAN.md](PLAN.md) has the goals and design decisions, and [ARCHITECTURE.md](ARCHITECTURE.md) explains the code.
 
 ## Features
 

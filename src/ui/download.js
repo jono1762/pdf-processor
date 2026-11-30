@@ -22,7 +22,7 @@ export function isPdfFile(file) {
 
 /**
  * The largest file that can be opened: 200 MB (1 MB = 1024 × 1024 bytes).
- * A guess, to tune later.
+ * A cautious limit.
  */
 export const MAX_FILE_BYTES = 200 * 1024 * 1024;
 

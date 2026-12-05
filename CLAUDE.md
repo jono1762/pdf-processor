@@ -2,12 +2,12 @@
 
 ## What this project is
 
-An open-source, browser-only PDF toolkit: merge PDFs, extract, reorder, rotate and delete pages, and (from v2) turn images into PDFs and OCR scanned pages into searchable text. It is a portfolio project for entry-level software engineering roles. See `PLAN.md` for the roadmap.
+An open-source, browser-only PDF toolkit: merge PDFs, and extract, reorder, rotate and delete pages. It is a portfolio project for entry-level software engineering roles. See `PLAN.md` for the goals and design decisions.
 
 ## Hard constraints
 
 - **All file processing happens in the browser.** File contents never leave the user's device: no backend, no API calls carrying file data, no analytics that capture anything about the user's files.
-- Static assets (app code, OCR language data, worker scripts, models) may be fetched, but prefer self-hosting them over third-party CDNs.
+- Static assets (app code, worker scripts, fonts) may be fetched, but prefer self-hosting them over third-party CDNs.
 - Must deploy as a plain static site (e.g. GitHub Pages, Netlify).
 - No paid services or API keys.
 
@@ -19,7 +19,6 @@ I'm keeping to languages I already know: plain JavaScript, HTML and CSS. No Type
 - `pdf-lib` for editing and creating PDFs
 - `pdfjs-dist` for rendering pages and thumbnails
 - `sortablejs` for drag-and-drop reordering of pages and files
-- `tesseract.js` for OCR, run in a Web Worker (from v2, not yet installed)
 - Vitest for unit tests
 - Use modern JavaScript (ES modules). JSDoc comments on key functions are welcome where they make types clearer.
 
@@ -51,7 +50,7 @@ I'm learning while building, and I need to be able to explain every part of this
 
 - Keep PDF logic as plain functions in `src/lib/`, separate from the UI code, so it can be unit tested without the UI.
 - Code that touches the page (the DOM) lives in `src/ui/`: `file-list.js` (picker, file drop area, samples, list, merge), `page-grid.js` (thumbnails, selection, page tools, dragging), `confirm.js` (confirmation dialog), `download.js` (browser file helpers), `sortable.js` (shared drag-and-drop settings) and `state.js` (data shared between UI modules). `src/main.js` only imports.
-- Heavy work (OCR, rendering many pages) must not block the main thread.
+- Heavy work (like rendering many pages) must not block the main thread.
 - Fail visibly: encrypted, corrupted or very large files should show a clear message, never crash or fail silently.
 
 ## Test and sample data

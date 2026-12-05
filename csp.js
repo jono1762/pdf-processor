@@ -9,7 +9,7 @@ export function buildCsp({ dev = false } = {}) {
     'default-src': ["'self'"],
     // No inline scripts. 'wasm-unsafe-eval' allows WebAssembly (not eval), for PDF.js.
     'script-src': ["'self'", "'wasm-unsafe-eval'"],
-    // The PDF.js worker, and later the OCR worker
+    // The PDF.js worker
     'worker-src': ["'self'", 'blob:'],
     // The key privacy rule: requests may only reach the app's own site
     'connect-src': ["'self'"],

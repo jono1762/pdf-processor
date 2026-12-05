@@ -36,7 +36,7 @@ A code review before release also found that deleted pages stayed hidden in save
 
 ## Known gaps
 
-- Firefox and desktop Safari aren't tested, and the page itself has no automated tests yet (planned for v3).
+- Firefox and desktop Safari weren't tested, and the page itself has no automated tests.
 - The image-heavy file wasn't tried on the iPhone, so the reloads may not be fully ruled out.
-- The code review fixes are unit tested but weren't retested on the phones.
-- Nothing has been tested with a screen reader yet (v3).
+- The code review fixes are unit tested, and were only checked briefly by hand on the live site.
+- Nothing was tested with a screen reader.

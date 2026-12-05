@@ -4,14 +4,14 @@
  * @returns {string}
  */
 export function buildCsp({ dev = false } = {}) {
-  // Each rule lists where a kind of request may go. 'self' means our own site.
+  // Each rule lists where a kind of request may go. 'self' means the app's own site.
   const policy = {
     'default-src': ["'self'"],
     // No inline scripts. 'wasm-unsafe-eval' allows WebAssembly (not eval), for PDF.js.
     'script-src': ["'self'", "'wasm-unsafe-eval'"],
     // The PDF.js worker, and later the OCR worker
     'worker-src': ["'self'", 'blob:'],
-    // The key privacy rule: requests may only reach our own site
+    // The key privacy rule: requests may only reach the app's own site
     'connect-src': ["'self'"],
     'img-src': ["'self'", 'data:', 'blob:'],
     'style-src': ["'self'"],

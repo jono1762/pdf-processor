@@ -337,7 +337,7 @@ mergeButton.addEventListener('click', async () => {
     const merged = await runLocked(() => mergePdfs(pdfs, names));
     downloadPdf(merged, 'merged.pdf');
   } catch (error) {
-    // Our errors are written for users, so show them as they are
+    // The app's own errors are written for users, so show them as they are
     message.textContent = error.message;
   }
 });

@@ -14,7 +14,7 @@ The live site was tested by hand in November 2026:
 | Samsung Galaxy Z Fold5, folded and unfolded | Android 17      | Chrome 156           |
 | iPhone 12                                   | iOS 26.3.1      | Safari               |
 
-Test files: generated ones (100 pages, 20 image-heavy pages, password-protected, broken, and not a PDF), the built-in samples, a public US tax form, and real PDFs from different software, including a faxed scan. Real files stayed on the tester's devices.
+Test files: generated ones (100 pages, 20 image-heavy pages, password-protected, broken, and not a PDF), the built-in samples, a public US tax form, and real PDFs from different software, including a faxed scan. Real files stayed on the test devices.
 
 **Computer:** adding files, broken and protected files, rotate, delete, drag, extract, merge, Reset, dialogs with the keyboard, large files and Remove all. Downloads were checked in a separate PDF reader.
 

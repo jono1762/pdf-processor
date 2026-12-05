@@ -12,7 +12,7 @@ function parse(policy) {
 }
 
 describe('buildCsp', () => {
-  it('only allows our own site by default', () => {
+  it('only allows the site itself by default', () => {
     expect(parse(buildCsp())['default-src']).toEqual(["'self'"]);
   });
 

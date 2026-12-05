@@ -53,7 +53,7 @@ let pageCount = 0;
 // True while thumbnails are being drawn
 let drawing = false;
 
-// Dragging thumbnails reorders pages. SortableJS moves them; we update the PDF.
+// Dragging thumbnails reorders pages. SortableJS moves them; this code updates the PDF.
 const sortable = createSortable(pageGrid, {
   // On touch, hold for 200 ms before dragging, so swiping still scrolls
   delay: 200,
